@@ -1,0 +1,58 @@
+Schritt 1: Bei MySQL/MariaDB anmelden
+Gib im Terminal diesen Befehl ein und drücke Enter. Du wirst nach dem Root-Passwort gefragt.
+
+Shell:
+---------------------------------------------------------
+sudo mysql -u root -p
+---------------------------------------------------------
+Schritt 2: Datenbank und Benutzer anlegen
+Führe die folgenden SQL-Befehle Zeile für Zeile aus. Achte darauf, das Passwort USA_Medusa/12345678! für dein echtes Projekt zu ändern.
+
+SQL:
+---------------------------------------------------------
+-- Erstelle die Datenbank 'battleship'
+CREATE DATABASE battleship;
+
+-- Erstelle den Benutzer 'battleship' und gib ihm ein Passwort
+-- Wir erlauben die Verbindung nur von 'localhost' (dem gleichen Server)
+CREATE USER 'battleship'@'localhost' IDENTIFIED BY 'USA_Medusa/12345678!';
+
+-- Gib dem Benutzer alle Rechte auf die Datenbank 'battleship'
+GRANT ALL PRIVILEGES ON battleship.* TO 'battleship'@'localhost';
+
+-- Aktualisiere die Rechte, damit die Änderungen sofort wirksam werden
+FLUSH PRIVILEGES;
+
+-- Beende die MySQL-Sitzung
+EXIT;
+---------------------------------------------------------
+
+root@silverstar:/var/www/html/x# mysql -u battleship -p battleship < install.sql
+
+---------------------------------------------------------
+-- Erstelle die Datenbank 'SpaceGame'
+CREATE DATABASE battleship;
+
+-- Erstelle den Benutzer 'SpaceGame' und gib ihm ein Passwort
+-- Wir erlauben die Verbindung nur von 'localhost' (dem gleichen Server)
+CREATE USER 'battleship'@'localhost' IDENTIFIED BY 'USA_Medusa/12345678!';
+
+-- Gib dem Benutzer alle Rechte auf die Datenbank 'SpaceGame'
+GRANT ALL PRIVILEGES ON battleship.* TO 'battleship'@'localhost';
+
+-- Aktualisiere die Rechte, damit die Änderungen sofort wirksam werden
+FLUSH PRIVILEGES;
+
+-- Beende die MySQL-Sitzung
+EXIT;
+---------------------------------------------------------
+
+
+
+$dbsettings = array(
+    "server" => "localhost",
+    "user"   => "SpaceGame",
+    "pass"   => "USA_Medusa/12345678!",
+    "name"   => "SpaceGame"
+);
+

@@ -1,0 +1,142 @@
+/* Spezifische Styles für die Zellen, wenn Schiffe platziert, getroffen oder verfehlt sind */
+#board .cell.ship { background-color: navy; }
+#board .cell.hit { background-color: red; }
+#board .cell.miss { background-color: lightblue; }
+
+/* Styles für die Anzeige der Spielbretter nach der Platzierungsphase */
+.game-board {
+    border: 2px solid #333;
+    display: inline-block;
+    margin: 20px; /* Abstand zwischen den Brettern */
+    vertical-align: top; /* Sorgt dafür, dass sie oben ausgerichtet sind, falls Höhen unterschiedlich */
+}
+#game-boards-container {
+    display: flex; /* Nutzt Flexbox für die Anordnung */
+    justify-content: center; /* Zentriert die Bretter horizontal */
+    align-items: flex-start; /* Richtet sie oben aus */
+    flex-wrap: wrap; /* Erlaubt Umbruch auf kleineren Bildschirmen */
+    margin-top: 30px;
+}
+
+/* Stile für die Zellen innerhalb der Spielbretter (myBoardDisplay, opponentBoardDisplay) */
+#myBoardDisplay .cell, #opponentBoardDisplay .cell {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ccc;
+    background-color: #e0e0e0;
+    box-sizing: border-box;
+    cursor: default; /* Standard-Cursor */
+}
+#myBoardDisplay .cell.ship { /* Nur auf dem eigenen Brett sichtbar */
+    background-color: navy;
+}
+/* Style für interaktive Zellen (Gegnerbrett, wenn am Zug) */
+#opponentBoardDisplay .cell.active-target {
+    cursor: crosshair; /* Zeigt an, dass man klicken kann */
+}
+#opponentBoardDisplay .cell.active-target:hover {
+    background-color: #a0a0ff; /* Beispiel: leichtes Leuchten beim Hover */
+}
+
+/* NEUE STYLES für Treffer und Fehlschüsse auf den Haupt-Spielbrettern */
+#myBoardDisplay .cell.hit, #opponentBoardDisplay .cell.hit {
+    background-color: red;
+    position: relative;
+}
+#myBoardDisplay .cell.hit::after, #opponentBoardDisplay .cell.hit::after {
+    content: 'X';
+    color: white;
+    font-size: 1.5em;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+#myBoardDisplay .cell.miss, #opponentBoardDisplay .cell.miss {
+    background-color: lightblue;
+    position: relative;
+}
+#myBoardDisplay .cell.miss::after, #opponentBoardDisplay .cell.miss::after {
+    content: 'O';
+    color: navy;
+    font-size: 1.2em;
+    font-weight: bold;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* Stil für den detaillierten Status-Text */
+#status-detail {
+    font-size: 1em;
+    color: #555;
+    margin-top: 10px;
+    white-space: pre-wrap; /* Erlaubt Zeilenumbrüche */
+}
+
+/* NEUE STYLES für die gegnerische Flottenübersicht */
+#opponent-fleet-status {
+    background-color: #f8f8f8;
+    border: 1px solid #ddd;
+    padding: 15px;
+    margin-top: 20px;
+    border-radius: 8px;
+    width: 350px; /* Oder passen Sie die Breite an */
+    text-align: left;
+    margin-left: auto;
+    margin-right: auto;
+}
+#opponent-fleet-status h4 {
+    margin-top: 0;
+    color: #333;
+}
+#opponent-fleet-status ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+#opponent-fleet-status ul li {
+    padding: 5px 0;
+    border-bottom: 1px dotted #eee;
+    color: #333;
+}
+#opponent-fleet-status ul li:last-child {
+    border-bottom: none;
+}
+.status-versenkt {
+    color: green;
+    font-weight: bold;
+}
+.status-treffer {
+    color: orange;
+    font-weight: bold;
+}
+.status-nicht-gefunden {
+    color: grey;
+    font-style: italic;
+}
+
+/* Styles für die Gewinn-Nachricht */
+#game-over-message {
+    font-size: 2em;
+    font-weight: bold; /* Macht den Text fett */
+    text-align: center;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    display: none; /* Standardmäßig versteckt */
+}
+#game-over-message.winner {
+    color: #007bff; /* Blau für den Gewinner */
+    border: 2px solid #007bff;
+    background-color: #e6f2ff;
+}
+#game-over-message.loser {
+    color: #dc3545; /* Rot für den Verlierer */
+    border: 2px solid #dc3545;
+    background-color: #ffe6e6;
+}
